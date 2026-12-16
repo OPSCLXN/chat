@@ -1,0 +1,16 @@
+# environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# construction de chat.exe (reconstruit par packaging/build.py)
+build/
+/chat.exe
+
+# ancienne version C : binaires
+ancienne_version_c/chat.exe
+ancienne_version_c/src/*.o
+
+# secrets (la session est dans %APPDATA%\chat, jamais dans le projet)
+.env
+session.bin

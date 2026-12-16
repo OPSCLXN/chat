@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'">
+<title>chat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Connexion -->
+<div id="login" class="screen hidden">
+  <form id="login-form" class="card" autocomplete="on">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>chat</div>
+    <p class="sub">Connecte-toi avec ton compte Instagram</p>
+    <label>Nom d'utilisateur
+      <input id="username" name="username" autocomplete="username" spellcheck="false" required>
+    </label>
+    <label>Mot de passe
+      <span class="pw">
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="button" id="pw-toggle" class="pw-toggle" title="Afficher le mot de passe">👁</button>
+      </span>
+    </label>
+    <button type="submit" id="login-btn" class="primary">Se connecter</button>
+    <p id="login-error" class="error" role="alert"></p>
+    <div class="or"><span>ou</span></div>
+    <button type="button" id="web-btn" class="secondary">Se connecter via la page Instagram</button>
+    <p id="web-hint" class="info-text"></p>
+    <p class="hint">Ton mot de passe n'est jamais enregistré : seule la session, chiffrée, reste sur ce PC.</p>
+  </form>
+
+  <form id="code-form" class="card hidden">
+    <div class="brand">Vérification</div>
+    <p id="code-text" class="sub"></p>
+    <input id="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required>
+    <button type="submit" id="code-btn" class="primary">Valider</button>
+    <button type="button" id="code-cancel" class="ghost">Annuler</button>
+    <p id="code-error" class="error" role="alert"></p>
+  </form>
+</div>
+
+<!-- Application -->
+<div id="main" class="hidden">
+  <aside id="sidebar">
+    <header class="side-head">
+      <div id="me-avatar"></div>
+      <div class="me-text">
+        <div id="me-name" class="me-name"></div>
+        <div id="me-user" class="me-user"></div>
+      </div>
+      <button id="menu-btn" class="icon-btn" title="Options" aria-haspopup="true">⋯</button>
+    </header>
+    <div class="search"><input id="search" type="search" placeholder="Rechercher une conversation" spellcheck="false"></div>
+    <div id="threads" class="threads"></div>
+    <div id="pending" class="pending hidden"></div>
+  </aside>
+
+  <section id="conv">
+    <div id="empty" class="empty">
+      <div class="empty-logo" aria-hidden="true"></div>
+      <p>Choisis une conversation</p>
+    </div>
+    <header id="conv-head" class="conv-head hidden">
+      <div id="conv-avatar"></div>
+      <div class="conv-text">
+        <div id="conv-title" class="conv-title"></div>
+        <div id="conv-handle" class="conv-handle"></div>
+      </div>
+      <button id="conv-open" class="icon-btn" title="Ouvrir le profil sur Instagram">↗</button>
+    </header>
+    <div id="messages" class="messages hidden"></div>
+    <button id="jump" class="jump hidden">Nouveaux messages ↓</button>
+    <form id="composer" class="composer hidden">
+      <textarea id="input" rows="1" placeholder="Écris un message…" maxlength="1000"></textarea>
+      <button id="send" class="send" title="Envoyer (Entrée)" aria-label="Envoyer">➤</button>
+    </form>
+  </section>
+</div>
+
+<div id="menu" class="menu hidden" role="menu">
+  <label class="menu-item"><input type="checkbox" id="pref-seen"> Envoyer les accusés de lecture (« Vu »)</label>
+  <button class="menu-item" id="menu-refresh">Actualiser</button>
+  <button class="menu-item danger" id="menu-logout">Se déconnecter</button>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
